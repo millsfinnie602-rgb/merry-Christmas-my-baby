@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our First Christmas Together 🎄</title>
+
+<style>
+:root {
+  --green: #587653;
+  --light-green: #e8efdf;
+  --yellow: #f3d779;
+  --cream: #fffaf0;
+  --pink: #f5c5ce;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", sans-serif;
+  color: var(--green);
+  text-align: center;
+  background: linear-gradient(#e7eee0, #fffaf0, #e7eee0);
+  overflow-x: hidden;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fffaf0ee;
+  padding: 14px 5px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+section { padding: 65px 15px; }
+
+h1 { font-size: clamp(30px, 6vw, 48px); }
+h2 { color: #789366; }
+
+button {
+  background: var(--yellow);
+  color: var(--green);
+  border: 2px solid #dfc15f;
+  border-radius: 25px;
+  padding: 12px 20px;
+  margin: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover { transform: scale(1.05); }
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(#fffdf5, #e5eddf);
+  padding: 30px;
+}
+
+.hero-tree {
+  font-size: 110px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.card {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 25px;
+  background: var(--cream);
+  box-shadow: 0 8px 25px #536b4b18;
+}
+
+/* SNOW */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.snow-dot, .snowflake {
+  position: absolute;
+  top: -25px;
+  animation: snowfall linear forwards;
+  color: white;
+}
+
+.snow-dot {
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #b7c8b3;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate(35px, 110vh) rotate(360deg);
+    opacity: .1;
+  }
+}
+
+/* CHRISTMAS TREE */
+
+.tree-area {
+  max-width: 750px;
+  margin: auto;
+  background: var(--light-green);
+  border-radius: 30px;
+  padding: 20px;
+}
+
+.tools {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tools button {
+  font-size: 24px;
+  padding: 9px;
+}
+
+.tools button.selected {
+  outline: 3px solid var(--green);
+}
+
+.tree-stage {
+  width: min(100%, 430px);
+  height: 440px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px;
+  background: radial-gradient(#fff9e6, #dce8d4);
+  cursor: crosshair;
+}
+
+.tree-part {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #527b53;
+}
+
+.top {
+  top: 65px;
+  border-left-width: 75px;
+  border-right-width: 75px;
+  border-bottom-width: 125px;
+}
+
+.middle {
+  top: 145px;
+  border-left-width: 112px;
+  border-right-width: 112px;
+  border-bottom-width: 165px;
+}
+
+.bottom {
+  top: 250px;
+  border-left-width: 150px;
+  border-right-width: 150px;
+  border-bottom-width: 160px;
+}
+
+.tree-star {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 45px;
+}
+
+.trunk {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45px;
+  height: 75px;
+  background: #a7794e;
+}
+
+.placed {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* PRESENTS */
+
+.gifts {
+  max-width: 950px;
+  margin: 25px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.gift {
+  background: var(--cream);
+  padding: 20px;
+  border-radius: 25px;
+  box-shadow: 0 7px 20px #526b4a15;
+}
+
+.gift-box {
+  width: 90px;
+  height: 80px;
+  margin: 30px auto 15px;
+  position: relative;
+  border-radius: 7px;
+  border: 2px solid #ffffff99;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ribbon);
+}
+
+.gift-box::after {
+  content: "🎀";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+}
+
+.yellow {
+  background: #f3d779;
+  --ribbon: #71965c;
+}
+
+.green {
+  background: #71965c;
+  --ribbon: #f3d779;
+}
+
+.yellow-green {
+  background: linear-gradient(90deg, #f3d779 50%, #71965c 50%);
+  --ribbon: #71965c;
+}
+
+.green-yellow {
+  background: linear-gradient(90deg, #71965c 50%, #f3d779 50%);
+  --ribbon: #f3d779;
+}
+
+.gift input {
+  width: 130px;
+  padding: 12px;
+  border: 2px solid #d5dfc4;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.gift-result {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  background: #eef3e7;
+  border-radius: 15px;
+  animation: appear .5s;
+}
+
+.gift-result img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: white;
+}
+
+.gift-result p { font-weight: bold; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#bonus {
+  display: none;
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 20px;
+  background: #fff0f0;
+  border: 2px dashed #dca2a2;
+  border-radius: 25px;
+}
+
+#bonus img {
+  width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+}
+
+/* BEE AND FLOWER */
+
+.garden {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  background: var(--light-green);
+  border-radius: 30px;
+}
+
+.bee-scene {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bee, .flower {
+  position: absolute;
+  top: 55px;
+  font-size: 70px;
+}
+
+.bee {
+  left: 10%;
+  animation: beeMove 5s infinite ease-in-out;
+}
+
+.flower {
+  right: 12%;
+  animation: flowerMove 5s infinite ease-in-out;
+}
+
+.kiss {
+  position: absolute;
+  left: 48%;
+  top: 20px;
+  font-size: 30px;
+  opacity: 0;
+  animation: kiss 5s infinite;
+}
+
+@keyframes beeMove {
+  0%, 15% { left: 10%; }
+  45%, 70% { left: 47%; transform: rotate(8deg); }
+  100% { left: 10%; }
+}
+
+@keyframes flowerMove {
+  0%, 35% { transform: scale(1); }
+  45%, 70% { transform: scale(1.2) rotate(-12deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes kiss {
+  0%, 38% { opacity: 0; }
+  48%, 68% { opacity: 1; transform: translateY(-10px); }
+  85%, 100% { opacity: 0; }
+}
+
+/* CHRISTMAS LETTER */
+
+.letter {
+  display: none;
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 28px;
+  background: #fffdf5;
+  border: 3px dashed #d9c477;
+  border-radius: 25px;
+  line-height: 2;
+  animation: appear .5s;
+}
+
+.letter p { white-space: pre-line; }
+
+footer {
+  padding: 35px;
+  background: var(--light-green);
+}
+
+@media(max-width: 520px) {
+  nav { gap: 8px; }
+  nav a { font-size: 11px; }
+  .tree-stage { height: 420px; }
+  .letter { padding: 18px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<nav>
+  <a href="#home">Home 🎄</a>
+  <a href="#tree">Our tree ⭐</a>
+  <a href="#gifts">Presents 🎁</a>
+  <a href="#garden">Bee & flower 🐝</a>
+  <a href="#letter">Letter 💌</a>
+</nav>
+
+<header class="hero" id="home">
+  <p>A LITTLE CHRISTMAS WORLD MADE WITH LOVE</p>
+  <div class="hero-tree">🎄</div>
+
+  <h1>Our first Christmas together.</h1>
+  <h2>Paulina and Denisa. 💛</h2>
+
+  <p>
+    A tiny world of snowflakes, secret presents,
+    cozy Pusheens and one very affectionate bee.
+  </p>
+
+  <button onclick="document.getElementById('tree').scrollIntoView()">
+    Let's celebrate our Christmas! 🎁
+  </button>
+</header>
+
+<!-- CHRISTMAS TREE -->
+
+<section id="tree">
+  <h1>Our tree 🎄</h1>
+  <h2>I made the decorations, you put them!</h2>
+
+  <p>
+    Choose a decoration and tap anywhere on the tree
+    to place it. Tap a decoration to remove it.
+  </p>
+
+  <div class="tree-area">
+    <h3 id="treeHint">Pick a decoration to begin! 💛</h3>
+
+    <div class="tools">
+      <button data-decoration="🔴">🔴</button>
+      <button data-decoration="🟡">🟡</button>
+      <button data-decoration="🔔">🔔</button>
+      <button data-decoration="🎀">🎀</button>
+      <button data-decoration="❄️">❄️</button>
+      <button data-decoration="💛">💛</button>
+      <button data-decoration="🍬">🍬</button>
+      <button data-decoration="⭐">⭐</button>
+    </div>
+
+    <div class="tree-stage" id="treeStage">
+      <div class="tree-star">⭐</div>
+      <div class="tree-part top"></div>
+      <div class="tree-part middle"></div>
+      <div class="tree-part bottom"></div>
+      <div class="trunk"></div>
+    </div>
+
+    <button id="clearTree">Start decorating again ↻</button>
+  </div>
+</section>
+
+<!-- PRESENTS -->
+
+<section id="gifts">
+  <h1>Four little surprises! 🎁</h1>
+  <h2>Can you unlock them all?</h2>
+
+  <p>
+    A little hint: the numbers are 3 and 7.
+    Sometimes alone, sometimes together... 💛
+  </p>
+
+  <div class="gifts">
+
+    <div class="gift">
+      <div class="gift-box yellow"></div>
+      <h2>Sunny present ☀️</h2>
+      <p>Yellow wrapping, green bow.</p>
+
+      <input id="guess1" placeholder="??" maxlength="2"
+        inputmode="numeric">
+
+      <br>
+      <button onclick="openGift(1, '3')">Unlock! 🔓</button>
+
+      <div class="gift-result" id="result1">
+        <img src="pushenreading.jpeg"
+          alt="Pusheens reading together">
+        <p>Our little study dates together. 📚💛</p>
+      </div>
+    </div>
+
+    <div class="gift">
+      <div class="gift-box green"></div>
+      <h2>Forest present 🌿</h2>
+      <p>Green wrapping, yellow bow.</p>
+
+      <input id="guess2" placeholder="??" maxlength="2"
+        inputmode="numeric">
+
+      <br>
+      <button onclick="openGift(2, '7')">Unlock! 🔓</button>
+
+      <div class="gift-result" id="result2">
+        <img src="pizzapusheen.jpeg"
+          alt="Pusheens waiting for pizza">
+        <p>Us waiting for our delicious pizza! 🍕</p>
+      </div>
+    </div>
+
+    <div class="gift">
+      <div class="gift-box yellow-green"></div>
+      <h2>Sunny forest present 🌼</h2>
+      <p>Yellow and green wrapping.</p>
+
+      <input id="guess3" placeholder="??" maxlength="2"
+        inputmode="numeric">
+
+      <br>
+      <button onclick="openGift(3, '37')">Unlock! 🔓</button>
+
+      <div class="gift-result" id="result3">
+        <img src="cookiepusheen.jpeg"
+          alt="Pusheens watching cookies bake">
+        <p>Us watching our cookies bake. 🍪</p>
+      </div>
+    </div>
+
+    <div class="gift">
+      <div class="gift-box green-yellow"></div>
+      <h2>Forest sunshine present 💛</h2>
+      <p>Green and yellow wrapping.</p>
+
+      <input id="guess4" placeholder="??" maxlength="2"
+        inputmode="numeric">
+
+      <br>
+      <button onclick="openGift(4, '73')">Unlock! 🔓</button>
+
+      <div class="gift-result" id="result4">
+        <img src="cuddlingpusheen.jpeg"
+          alt="Pusheens cuddling together">
+        <p>Us cuddling soon. ☕💗</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 id="giftMessage"></h3>
+
+  <div id="bonus">
+    <h2>YOU UNLOCKED ALL FOUR! 💗</h2>
+
+    <img src="lovingpusheen.jpeg"
+      alt="Two Pusheens cuddling inside a heart">
+
+    <h2>Us loving each other.</h2>
+    <p>My favorite kind of present, always. 💞</p>
+  </div>
+</section>
+
+<!-- BEE AND FLOWER -->
+
+<section id="garden">
+  <h1>The bee and its flower 🐝🌼</h1>
+
+  <p>
+    The bee has been waiting all day
+    to see its favorite flower...
+  </p>
+
+  <div class="garden">
+    <div class="bee-scene">
+      <div class="bee">🐝</div>
+      <div class="kiss">💛💕💋</div>
+      <div class="flower">🌼</div>
+    </div>
+
+    <h2>MWAHHH!!</h2>
+
+    <p>
+      A little kiss, a little hug,
+      and a whole lot of love.
+    </p>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+
+<section id="letter">
+  <h1>A letter for my favorite girl 💌</h1>
+
+  <p>There's something I wanted to tell you...</p>
+
+  <button id="openLetter">
+    💌 Open your Christmas letter
+  </button>
+
+  <div class="letter" id="loveLetter">
+
+    <h2>Merry Christmas, my beautiful Paulina! 💛</h2>
+
+    <p>Merry Christmas, my beautiful Paulina! I worked on this one longer than the first one cause coding is making me a bit dizzy hahah!! I get such headache, too many words and commands there. But for you I can do anything. Absolutely A N Y T H I N G. I hope you will like it and I hope you enjoyed the little games. And I hope you liked to decorate our little tree!! I love you. I am so happy to spend my first Christmas with you, and then the rest of all Christmas(es). For the rest of our lives! Soon , soon I am able to hold you tight in my arms and to MWAH MWAH MWAH , my beautiful girl!!! I adore you, my flower. YOUR BEE , bzz bzz bzz!!</p>
+
+    <h2>MWAH MWAH MWAH!! 💋</h2>
+    <p>Forever your bee 🐝</p>
+
+  </div>
+</section>
+
+<footer>
+  <h2>Our first Christmas together 🎄</h2>
+  <p>Paulina & Denisa 💛</p>
+  <p>Made with love, snowflakes and a thousand kisses.</p>
+  🐝 🌼 🎁 ❄️
+</footer>
+
+<script>
+
+// SNOWFALL
+
+function makeSnow() {
+  const snow = document.getElementById("snow");
+  const item = document.createElement("span");
+
+  if (Math.random() < 0.13) {
+    item.className = "snowflake";
+    item.textContent = ["❄", "❅", "❆", "✻"][
+      Math.floor(Math.random() * 4)
+    ];
+    item.style.fontSize = (15 + Math.random() * 18) + "px";
+  } else {
+    item.className = "snow-dot";
+    const size = 3 + Math.random() * 5;
+    item.style.width = size + "px";
+    item.style.height = size + "px";
+  }
+
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.animationDuration = (6 + Math.random() * 7) + "s";
+
+  snow.appendChild(item);
+
+  setTimeout(() => item.remove(), 14000);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(makeSnow, 130);
+}
+
+// CHRISTMAS TREE
+
+let chosenDecoration = null;
+
+const tree = document.getElementById("treeStage");
+
+document.querySelectorAll(".tools button").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".tools button")
+      .forEach(b => b.classList.remove("selected"));
+
+    button.classList.add("selected");
+
+    chosenDecoration = button.dataset.decoration;
+
+    document.getElementById("treeHint").textContent =
+      "Now tap the tree to place your decoration! 🎄";
+  });
+
+});
+
+tree.addEventListener("click", event => {
+
+  if (!chosenDecoration) {
+    document.getElementById("treeHint").textContent =
+      "Choose a decoration first! 💛";
+    return;
+  }
+
+  const rect = tree.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  if (y < 55 || y > 405 || x < 35 || x > rect.width - 35) {
+    return;
+  }
+
+  const decoration = document.createElement("button");
+
+  decoration.className = "placed";
+  decoration.textContent = chosenDecoration;
+
+  decoration.style.left = (x / rect.width * 100) + "%";
+  decoration.style.top = (y / rect.height * 100) + "%";
+
+  decoration.title = "Tap to remove";
+
+  decoration.addEventListener("click", e => {
+    e.stopPropagation();
+    decoration.remove();
+  });
+
+  tree.appendChild(decoration);
+
+  document.getElementById("treeHint").textContent =
+    "AWWW! Our tree is getting prettier! 💛";
+
+});
+
+document.getElementById("clearTree").onclick = () => {
+
+  tree.querySelectorAll(".placed").forEach(item => item.remove());
+
+  document.getElementById("treeHint").textContent =
+    "A fresh tree! Let's decorate it again! 🎄";
+};
+
+// PRESENT UNLOCKING
+
+const unlocked = new Set();
+
+function openGift(number, answer) {
+
+  const input = document.getElementById("guess" + number);
+  const message = document.getElementById("giftMessage");
+
+  if (input.value.trim() === answer) {
+
+    document.getElementById("result" + number).style.display = "block";
+
+    unlocked.add(number);
+
+    message.textContent =
+      "YAYYY! You unlocked a Christmas surprise! 🎁💛";
+
+    if (unlocked.size === 4) {
+
+      document.getElementById("bonus").style.display = "block";
+
+      message.textContent =
+        "ALL FOUR PRESENTS UNLOCKED!! Here is your bonus! 💗";
+
+    }
+
+  } else {
+
+    message.textContent =
+      "Not quite, pretty girl! Have another little guess. 🐱";
+
+  }
+
+}
+
+// ENTER KEY
+
+[1, 2, 3, 4].forEach(number => {
+
+  document.getElementById("guess" + number)
+    .addEventListener("keydown", event => {
+
+      if (event.key === "Enter") {
+
+        const answers = {
+          1: "3",
+          2: "7",
+          3: "37",
+          4: "73"
+        };
+
+        openGift(number, answers[number]);
+
+      }
+
+    });
+
+});
+
+// CHRISTMAS LETTER
+
+document.getElementById("openLetter").onclick = () => {
+
+  const letter = document.getElementById("loveLetter");
+
+  letter.style.display =
+    letter.style.display === "block" ? "none" : "block";
+
+};
+
+</script>
+
+</body>
+</html>
